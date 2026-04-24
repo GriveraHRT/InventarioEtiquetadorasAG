@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Inventario Etiquetadoras - Hospital de Talca</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="logo-container">
+      <span class="material-icons-round">print</span>
+      <h1>Etiquetadoras HRT</h1>
+    </div>
+    <button id="adminLoginBtn" class="icon-btn" aria-label="Login Administrador">
+      <span class="material-icons-round" id="adminIcon">admin_panel_settings</span>
+    </button>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="app-content">
+    <div id="loader" class="loader-container">
+      <div class="spinner"></div>
+      <p>Cargando inventario...</p>
+    </div>
+    
+    <div id="accordion-container" class="accordion-container hidden">
+      <!-- Los pisos se inyectarán aquí dinámicamente -->
+    </div>
+  </main>
+
+  <!-- Hoja de Vida Modal -->
+  <div id="deviceModal" class="modal-overlay hidden">
+    <div class="modal-content device-modal">
+      <header class="modal-header">
+        <h2 id="modalDeviceTitle">Nombre Práctico</h2>
+        <button class="close-btn modal-close"><span class="material-icons-round">close</span></button>
+      </header>
+      <div class="modal-body">
+        <div class="device-image-container">
+          <img id="deviceImage" src="" alt="Foto de Etiquetadora" class="device-image hidden">
+          <div id="noImagePlaceholder" class="no-image">
+            <span class="material-icons-round">image_not_supported</span>
+            <p>Sin fotografía</p>
+          </div>
+          <button id="uploadPhotoBtn" class="upload-btn hidden">
+            <span class="material-icons-round">add_a_photo</span> Subir Foto
+          </button>
+          <input type="file" id="photoInput" accept="image/*" class="hidden">
+        </div>
+
+        <div class="device-details">
+          <div class="detail-row">
+            <span class="detail-label">ID:</span>
+            <span class="detail-value" id="deviceId"></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Nombre Real:</span>
+            <span class="detail-value" id="deviceRealName"></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Número de Serie:</span>
+            <span class="detail-value" id="deviceSerial"></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Modelo:</span>
+            <span class="detail-value" id="deviceModel"></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Conexión:</span>
+            <span class="detail-value" id="deviceConnection"></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Dirección IP:</span>
+            <span class="detail-value" id="deviceIp"></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Ubicación:</span>
+            <span class="detail-value" id="deviceLocation"></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Estado:</span>
+            <span class="detail-value status-badge" id="deviceStatus"></span>
+          </div>
+        </div>
+        
+        <button id="editDeviceBtn" class="action-btn secondary hidden">
+          <span class="material-icons-round">edit</span> Editar Datos Fijos
+        </button>
+
+        <hr class="divider">
+
+        <h3>Historial y Bitácora</h3>
+        <div id="deviceLogs" class="logs-container">
+          <!-- Registros se inyectarán aquí -->
+        </div>
+
+        <button id="addLogBtn" class="action-btn primary">
+          <span class="material-icons-round">add_comment</span> Registrar Evento
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Log Modal -->
+  <div id="logModal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2>Registrar Evento</h2>
+        <button class="close-btn modal-close"><span class="material-icons-round">close</span></button>
+      </header>
+      <form id="logForm" class="modal-form">
+        <input type="hidden" id="logDeviceId">
+        <div class="form-group">
+          <label for="logInitials">Tus Iniciales (Obligatorio)</label>
+          <input type="text" id="logInitials" required placeholder="Ej: JSM" maxlength="5">
+        </div>
+        <div class="form-group">
+          <label for="logComment">Incidencia / Mantenimiento</label>
+          <textarea id="logComment" required placeholder="Describe el atasco, falla o mantenimiento realizado..." rows="4"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Guardar Registro</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Device Modal (Admin) -->
+  <div id="editModal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2>Editar Etiquetadora</h2>
+        <button class="close-btn modal-close"><span class="material-icons-round">close</span></button>
+      </header>
+      <form id="editForm" class="modal-form">
+        <input type="hidden" id="editId">
+        <div class="form-group">
+          <label for="editNombrePractico">Nombre Práctico</label>
+          <input type="text" id="editNombrePractico" required>
+        </div>
+        <div class="form-group">
+          <label for="editNombreReal">Nombre Real / Asignado</label>
+          <input type="text" id="editNombreReal">
+        </div>
+        <div class="form-group">
+          <label for="editSerial">Número de Serie</label>
+          <input type="text" id="editSerial">
+        </div>
+        <div class="form-group row">
+          <div class="col">
+            <label for="editModel">Modelo</label>
+            <select id="editModel"></select>
+          </div>
+          <div class="col">
+            <label for="editConnection">Conexión</label>
+            <select id="editConnection"></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editIp">Dirección IP</label>
+          <input type="text" id="editIp">
+        </div>
+        <div class="form-group">
+          <label for="editLocation">Ubicación (Detalle adicional)</label>
+          <input type="text" id="editLocation">
+        </div>
+        <div class="form-group">
+          <label for="editStatus">Comentario de Estado</label>
+          <input type="text" id="editStatus">
+        </div>
+        <button type="submit" class="submit-btn">Actualizar Datos</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="loginModal" class="modal-overlay hidden">
+    <div class="modal-content mini">
+      <header class="modal-header">
+        <h2>Acceso Administrador</h2>
+        <button class="close-btn modal-close"><span class="material-icons-round">close</span></button>
+      </header>
+      <form id="loginForm" class="modal-form">
+        <div class="form-group">
+          <label for="adminPassword">Contraseña</label>
+          <input type="password" id="adminPassword" required>
+        </div>
+        <button type="submit" class="submit-btn">Ingresar</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
