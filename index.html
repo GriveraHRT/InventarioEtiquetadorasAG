@@ -7,10 +7,17 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
 </head>
 <body>
+  <!-- Animated Background Shapes -->
+  <div class="bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
 
   <!-- App Header -->
   <header class="app-header">
@@ -18,9 +25,14 @@
       <span class="material-icons-round">print</span>
       <h1>Etiquetadoras HRT</h1>
     </div>
-    <button id="adminLoginBtn" class="icon-btn" aria-label="Login Administrador">
-      <span class="material-icons-round" id="adminIcon">admin_panel_settings</span>
-    </button>
+    <div class="header-actions">
+      <button id="themeToggleBtn" class="icon-btn" aria-label="Cambiar Tema">
+        <span class="material-icons-round" id="themeIcon">dark_mode</span>
+      </button>
+      <button id="adminLoginBtn" class="icon-btn" aria-label="Login Administrador">
+        <span class="material-icons-round" id="adminIcon">admin_panel_settings</span>
+      </button>
+    </div>
   </header>
 
   <!-- Main Content Area -->

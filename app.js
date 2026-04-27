@@ -39,6 +39,23 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function setupEventListeners() {
+  // Theme Toggle
+  const themeToggleBtn = document.getElementById("themeToggleBtn");
+  const themeIcon = document.getElementById("themeIcon");
+  
+  const currentTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  if (currentTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+    themeIcon.textContent = 'light_mode';
+  }
+
+  themeToggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  });
+
   // Close buttons for all modals
   document.querySelectorAll(".modal-close").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -220,12 +237,11 @@ function openDeviceModal(device) {
   
   // Status badge coloring
   const statusEl = document.getElementById("deviceStatus");
+  statusEl.className = "detail-value status-badge";
   if (device["Comentario de Estado"].toLowerCase().includes("ok") || device["Comentario de Estado"].toLowerCase().includes("operativo")) {
-    statusEl.style.backgroundColor = "#d1fae5";
-    statusEl.style.color = "#065f46";
+    statusEl.classList.add("status-ok");
   } else {
-    statusEl.style.backgroundColor = "#fee2e2";
-    statusEl.style.color = "#991b1b";
+    statusEl.classList.add("status-error");
   }
 
   // Handle Photo
